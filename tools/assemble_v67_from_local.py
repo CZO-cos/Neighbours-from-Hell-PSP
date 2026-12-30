@@ -21,7 +21,8 @@ def main():
     ap.add_argument("base",type=Path,help="Existing authorized locally prepared v60 game folder (not raw PC install)")
     ap.add_argument("original",type=Path,help="Local authorized original root with gamedata/ and gfxdata/")
     ap.add_argument("output",type=Path,help="New private game folder; must not exist")
-    ap.add_argument("--code",type=Path,default=ROOT/"source/EBOOT.PBP",help="Locally built PSP code PBP")
+    default_code=ROOT/"engine/DATA.PSP" if (ROOT/"engine/DATA.PSP").is_file() else ROOT/"source/EBOOT.PBP"
+    ap.add_argument("--code",type=Path,default=default_code,help="Verified raw engine DATA.PSP or locally built code PBP")
     args=ap.parse_args(); base=args.base.resolve(); orig=args.original.resolve(); out=args.output.resolve()
     if out.exists() or out==base or base in out.parents: ap.error("Output must be new and outside existing game folder")
     if not (orig/"gamedata").is_dir() or not (orig/"gfxdata").is_dir(): ap.error("Original local gamedata/gfxdata required")
@@ -32,9 +33,11 @@ def main():
         if rel in added: continue
         p=base/rel
         if not p.is_file() or digest(p)!=sha: raise RuntimeError("Incompatible prepared local data: "+rel)
-    hdr,parts=split((base/"EBOOT.PBP").read_bytes()); _,codeparts=split(args.code.read_bytes())
-    if hashbytes(codeparts[6])!=CODE_SHA: raise RuntimeError("Local compiled code differs from exact verified v67")
-    parts[6]=codeparts[6]; merged=pack(hdr,parts)
+    hdr,parts=split((base/"EBOOT.PBP").read_bytes())
+    raw=args.code.read_bytes()
+    if raw[:4]==b"\0PBP": _,codeparts=split(raw); raw=codeparts[6]
+    if hashbytes(raw)!=CODE_SHA: raise RuntimeError("Engine code differs from exact verified v67")
+    parts[6]=raw; merged=pack(hdr,parts)
     if hashbytes(merged)!=RELEASE_SHA: raise RuntimeError("Donor local PBP metadata does not match verified v60 XMB base")
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".nfh-v67-",dir=out.parent) as tmp:
