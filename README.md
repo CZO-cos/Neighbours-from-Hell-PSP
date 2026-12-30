@@ -4,11 +4,11 @@
 
 **Как достать соседа — неофициальный порт для PlayStation Portable**
 
-CeZeOs™ · v67 · исходный код
+CeZeOs™ · v69 · исходный код
 
 ![Порт PSP, игровой процесс](docs/screenshots/02-gameplay.png)
 
-[Установка на PSP](docs/INSTALL-PSP.md) · [Управление](#управление) · [Отчёт о проверке](docs/QA-v67.md) · [Авторы и лицензии](THIRD_PARTY_NOTICES.md)
+[Установка на PSP](docs/INSTALL-PSP.md) · [Управление](#управление) · [Отчёт о проверке](docs/QA-v69.md) · [Авторы и лицензии](THIRD_PARTY_NOTICES.md)
 
 </div>
 
@@ -43,7 +43,7 @@ CeZeOs™ · v67 · исходный код
 
 **В репозитории нет готовой игры.** Здесь опубликованы исходники и офлайн-инструменты, а не коммерческие ресурсы, оригинальная музыка, EBOOT или игровые сохранения.
 
-Подготовка проверенной сборки требует PSPSDK, собственной авторизованной локальной копии ресурсов оригинала и уже подготовленных совместимых данных порта v60. Обычного установленного оригинала пока недостаточно для полностью проверенного автоматического импорта с нуля.
+Для обновления совместимой v67 достаточно архива двигателя и Python; для v60 дополнительно нужны свои авторизованные локальные ресурсы оригинала. PSPSDK необходим только при самостоятельной компиляции исходников. Обычного установленного оригинала пока недостаточно для полностью проверенного автоматического импорта с нуля.
 
 [**Инструкция по установке на PSP →**](docs/INSTALL-PSP.md) · [Архив двигателя и офлайн-установщика](https://github.com/CZO-cos/Neighbours-from-Hell-PSP/releases)
 
@@ -63,16 +63,22 @@ CeZeOs™ · v67 · исходный код
 | L / R | Выбор предмета или цели (без движения) |
 | START | Пауза и меню |
 
-## Статус версии v67
+## Что нового в v69
+
+- Исправлена подсказка в обучениях 2 и 3: вещи автоматически попадают в инвентарь после одного нажатия X.
+- Сохранено исправление визуального выхода анимации скольжения соседа за пределы стены ванной.
+- Шестой полный прогон всех 17 серий: результаты и завершающие кадры совпали с предыдущей версией.
+
+## Статус версии v69
 
 | Проверка | Результат |
 |---|---|
-| Третий полный прогон PPSSPP | **17 из 17 серий пройдены** |
+| Шестой полный прогон PPSSPP | **17 из 17 серий пройдены** |
 | Нативные регрессионные тесты | Пройдены |
 | Чистая сборка PSPSDK | Совпадает с проверенным кодом |
-| Установка на физическую PSP Slim | 2 529 необходимых файлов сверены по SHA-256 |
+| Визуальный регрессионный тест | 538 из 548 сопоставимых кадров точь-в-точь; ожидаемые изменения проверены |
 
-Тесты включали реальные команды контроллера и фактические завершения серий. Это не гарантия проверенности всех альтернативных комбинаций пакостей, точного совпадения всех маршрутов с ПК-оригиналом или производительности на каждой физической PSP. [Подробный отчёт](docs/QA-v67.md).
+Тесты включали реальные команды контроллера и фактические завершения серий. Это не гарантия проверенности всех альтернативных комбинаций пакостей, точного совпадения всех маршрутов с ПК-оригиналом или производительности на каждой физической PSP. [Подробный отчёт](docs/QA-v69.md).
 
 ## Авторы
 
@@ -89,5 +95,5 @@ CeZeOs™ · v67 · исходный код
 <details>
 <summary>English summary</summary>
 
-Unofficial PSP fan-port source checkpoint v67, developed by CeZeOs™ with VPST. All 17 episodes reached actual victorious results in PPSSPP; a physical PSP Slim installation was hash-verified, not a verified physical gameplay run. Source code only. Original game assets, music and executable are not distributed. The validated offline assembly procedure requires a compatible private v60 preparation and the user's own authorized original PC resources. See the [installation guide](docs/INSTALL-PSP.md) and [QA report](docs/QA-v67.md).
+Unofficial PSP fan-port source checkpoint v69, developed by CeZeOs™ with VPST. All 17 episodes reached actual victorious results in PPSSPP; six complete campaign passes were performed, with no physical gameplay claim for this build. Source code only. Original game assets, music and executable are not distributed. The validated offline assembly procedure requires a compatible private v67 preparation; the v60 upgrade additionally needs the user's own authorized original PC resources. See the [installation guide](docs/INSTALL-PSP.md) and [QA report](docs/QA-v69.md).
 </details>

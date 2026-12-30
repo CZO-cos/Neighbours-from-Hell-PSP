@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("base", type=Path, help="Existing authorized locally prepared v60 game")
-    parser.add_argument("original", type=Path, help="Authorized local original gamedata/ and gfxdata/")
+    parser.add_argument("base", type=Path, help="Existing authorized locally prepared v67 or v60 game")
+    parser.add_argument("original", type=Path, help="Authorized local original gamedata/ and gfxdata/ (or - for complete v67 data)")
     parser.add_argument("output_root", type=Path, help="New local staging directory (not the PSP card)")
     args = parser.parse_args()
     out=args.output_root.resolve()
@@ -22,7 +22,7 @@ def main():
     code=ROOT/"engine/DATA.PSP"
     if not code.is_file(): code=ROOT/"source/EBOOT.PBP"
     if not code.is_file(): parser.error("No verified bundled engine or locally built source/EBOOT.PBP")
-    subprocess.run([sys.executable,str(ROOT/"tools/assemble_v67_from_local.py"),
+    subprocess.run([sys.executable,str(ROOT/"tools/assemble_v69_from_local.py"),
                     str(base),str(args.original.resolve()),
                     str(out/"PSP/GAME/Neighbours-from-Hell"),"--code",str(code)],check=True)
     print("Ready: copy the prepared PSP folder to your Memory Stick; preserve existing saves if updating.")

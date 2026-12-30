@@ -621,7 +621,28 @@ static int draw_action_clip(const NfhActionClip*c,const NfhActorVisual*v,int act
  }
  if(sx(x)+f->w<=0||sx(x)>=480||sy(y)+f->h<=0||sy(y)>=192)return 1;
  g2dImage*page=action_page(f->page);if(!page)return 0;
- crop(page,sx(x),sy(y),f->w,f->h,f->x,f->y,f->w,f->h);
+ int dx=sx(x),srcx=f->x,width=f->w;
+ /* A wide falling neighbor in the narrow bathroom must not cover the
+    adjoining solid wall/corridor. The local source room's wall rectangle,
+    not a guessed screen coordinate, determines the horizontal clipping.
+    Door transits render through the dedicated door animation pass. */
+ if(actor==2&&!strcmp(r->id,"toi")&&(!strcmp(c->name,"slip1")||!strcmp(c->name,"slip3"))){
+  int have=0,left=0,right=0;
+  for(int j=0;j<r->floor_count;j++){
+   const NfhPcFloor*fl=&r->floors[j];
+   if(!fl->has_wall||!fl->wall||fl->size.x<=0)continue;
+   int a=sx(r->offset.x+fl->offset.x),b=sx(r->offset.x+fl->offset.x+fl->size.x);
+   if(!have||a<left)left=a;
+   if(!have||b>right)right=b;
+   have=1;
+  }
+  if(have){
+   if(dx<left){int cut=left-dx;dx+=cut;srcx+=cut;width-=cut;}
+   if(dx+width>right)width=right-dx;
+   if(width<=0)return 1;
+  }
+ }
+ crop(page,dx,sy(y),width,f->h,srcx,f->y,width,f->h);
  return 1;
 }
 static int draw_actor_action(const NfhActorVisual*v,int actor){
@@ -1087,6 +1108,16 @@ static void draw_game(void){
   if(tip>=0){
    if(tutorial_art_index!=tip){drop_image(&tutorial_art);char p[32];snprintf(p,sizeof(p),"tutorial_%d.png",tip);tutorial_art=load_parity(p,G2D_RGBA8888);tutorial_art_index=tip;printf("NFH_TUTORIAL_HINT ep=%d step=%d loaded=%d\n",active,tip,tutorial_art!=NULL);}
    if(tutorial_art)img(tutorial_art,0,0,tutorial_art->w,tutorial_art->h);
+   if(tip==7){
+    /* One Cross starts open/take/close. The old two-press bitmap message
+       appeared while the automated pickup sequence was already running. */
+    if(!prompt_font)prompt_font=load_parity("prompt_font.png",G2D_RGBA8888);
+    if(prompt_font){
+     g2d_DrawRectFilled(73,0,396,36,BLACK,255);
+     prompt_text(prompt_font,78,0,nfh_english?"Woody collects the items automatically.":"Вуди сам положит вещи в инвентарь.",380,WHITE,1);
+     prompt_text(prompt_font,78,16,nfh_english?"No need to press X again.":"Повторно нажимать X не нужно.",380,WHITE,1);
+    }
+   }
   }
  }
  if(state.sneaking)tiny_text(337,216,"SNEAK",0xFF80FF80);
