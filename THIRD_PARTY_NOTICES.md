@@ -7,4 +7,6 @@
 - Noto Sans font for locally rendered credits/warnings: SIL Open Font License; not bundled.
 - Original game Neighbours from Hell: JoWooD Productions and current rights holder THQ Nordic. This fan engine is unaffiliated with or endorsed by the rights holder. Names/marks are used for identification only. No claim of rights in the original game.
 
-The distributed source code excludes original graphics, commercial music, sound effects, screenshots, game-data bundles, local prepared resources, disc images and saves. The user must supply their own authorized game resources. The output assembled from local resources is for private use and is not redistributable by this project's code license.
+The distributed source code excludes original graphics, commercial music, sound effects, standalone game artwork, game-data bundles, local prepared resources, disc images and saves. The user must supply their own authorized game resources. The output assembled from local resources is for private use and is not redistributable by this project's code license.
+
+The illustrative screenshots in docs/screenshots/ are gameplay captures of the port; original game artwork shown in them remains the property of its respective rights holders. They are not included in the source-code license or used as playable resources.

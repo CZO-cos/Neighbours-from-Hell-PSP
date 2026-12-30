@@ -1,48 +1,91 @@
-# Neighbours from Hell PSP v67 — CeZeOs
+<div align="center">
 
-Unofficial PSP fan-port source checkpoint. Co-developer: **VPST from CeZeOs™** ([contact](https://t.me/ShadowIn_TheNight)). See [credits and notices](THIRD_PARTY_NOTICES.md) for the MIT-licensed fan-port base and third-party code.
+# Neighbours from Hell · PSP
 
-**This repository ships source code only, not the original game or a playable release.** No commercial game graphics, recordings, soundtrack, audio, converted P44 pages, executable, disc image, save or private gameplay recording is included. The original rights holders remain the owners of their material.
+**Как достать соседа — неофициальный порт для PlayStation Portable**
 
-## Build the PSP executable
+CeZeOs™ · v67 · исходный код
 
-Requirements: PSPSDK with PSP firmware 6.60 support and the PSP ports used by the Makefile (libpng, zlib, pspvram plus standard PSPSDK libraries), GNU Make and a compiler in PATH. The verified clean local build used PSP GCC 15.2.0.
+![Порт PSP, игровой процесс](docs/screenshots/02-gameplay.png)
 
-```sh
-export PSPDEV=/opt/pspdev
-export PATH="$PSPDEV/bin:$PATH"
-make -C source -j2
-```
+[Установка на PSP](docs/INSTALL-PSP.md) · [Управление](#управление) · [Отчёт о проверке](docs/QA-v67.md) · [Авторы и лицензии](THIRD_PARTY_NOTICES.md)
 
-The resulting `source/EBOOT.PBP` is the locally compiled engine code, not the fully assembled playable port. The PSP executable section (DATA.PSP) of the verified source build has SHA-256:
+</div>
 
-`25d7bf55aeeb1b44470657a7baa25f4249be47946f643ae47ea6d392db13db90`
+## О проекте
 
-### Assemble privately using previously prepared local resources
+Возвращаем классическую игру «Как достать соседа» на PSP. Играйте за Вуди, исследуйте дом, собирайте предметы, устраивайте пакости и следите за тем, чем собирается заняться сосед. Цель порта — сохранить логику и атмосферу оригинала, адаптировав игру к кнопкам, экрану и ресурсам портативной консоли.
 
-A working copy requires your own authorized, local, previously prepared v60 game folder containing its complete runtime assets and PBP metadata, **and** your own authorized original PC game reference extracted into `gamedata/` and `gfxdata/`. A raw newly installed PC game by itself is not sufficient for this validated upgrade procedure. The old import tools are retained as historical reference; a complete fresh-from-disc asset setup has not been independently validated for this checkpoint.
+### Что уже реализовано
 
-Install Python 3 and Pillow (see requirements, which also list NumPy used by historical import tools). The offline assembler does not download assets:
+- 17 серий: три обучающих эпизода и три сезона основной игры.
+- Управление с кнопок PSP: перемещение, скрытность, взаимодействие, инвентарь.
+- Пакости, реакции и намерения соседа, тревога животных, погоня и проигрыш.
+- Анимированные двери и предметы, шкала выполнения пакостей, зрительский рейтинг и таймер.
+- Русский интерфейс, выбор эпизодов, результаты и сохранение прогресса.
 
-```sh
-python tools/assemble_from_local.py /path/to/private-v60-game /path/to/authorized-original-reference /path/to/new-private-v67-game
-```
+## Скриншоты
 
-It validates all existing input hashes, regenerates nine required animation pages from the local original graphics, assembles the new code with the existing local PBP metadata and verifies all 2,528 required runtime files. It refuses mismatched data, overwrites and a missing local build. It does not copy saves or settings. The verified assembled EBOOT.PBP hash is `77c0ac556122a75dba45e424457663619f9572dbf57c574b0cda41021bbfaf54`.
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/01-episodes.png" alt="Список серий"><br><b>Выбор серии</b></td>
+<td width="50%"><img src="docs/screenshots/03-prank.png" alt="Вуди у фотоаппарата"><br><b>Предметы и пакости</b></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/04-laundry.png" alt="Птицы над сушилкой"><br><b>Анимация пакости</b></td>
+<td><img src="docs/screenshots/05-result.png" alt="Победа, зрительский рейтинг 79 процентов"><br><b>Результат серии</b></td>
+</tr>
+</table>
 
-Keep generated resources and assembled game **private**; no asset/public release is granted by the source license. Preserve a backup of your existing PSP game folder and saves before installing your locally assembled copy.
+*Все изображения — реальные кадры проверенной сборки v67 в PPSSPP, без перерисовки; обрезаны только чёрные поля эмулятора. Игровые изображения принадлежат соответствующим правообладателям и показаны для иллюстрации работы порта.*
 
-If you already have the compatible local source/data layout, native tests run with `make -C source test-native`; that requires the private gameplay IR under `build/gameplay_ir` and locally prepared `source/runtime_data/episodes`. These inputs are intentionally not shipped.
+## Установка
 
-## v67 stability and gameplay
+**В репозитории нет готовой игры.** Здесь опубликованы исходники и офлайн-инструменты, а не коммерческие ресурсы, оригинальная музыка, EBOOT или игровые сохранения.
 
-- Corrected tutorial end-of-level transition waits until player door animation is fully settled, preserving the authored 150-frame slip.
-- Earlier fixes retained: source-bound object/prank animations, score caps and progression, pet alarms and scolding, truthful neighbor thoughts and localized route behavior, storage pickup, floor trap anchors, door depth, and near-object portrait/toilet reactions.
-- v66 introduced authored skate travel/window reaction, source-distinct prank reactions for Suntan, Pig, BBQ and Pie, heater state, balcony bird/flock and ambient object animations.
-- Third full repeat: 17/17 episodes reached real victorious results in PPSSPP by controller input; this is not 100% coverage of every alternate prank or a physical-hardware performance guarantee.
+Подготовка проверенной сборки требует PSPSDK, собственной авторизованной локальной копии ресурсов оригинала и уже подготовленных совместимых данных порта v60. Обычного установленного оригинала пока недостаточно для полностью проверенного автоматического импорта с нуля.
 
-[QA notes](docs/QA-v67.md) document exact scope, builds and remaining limitations. The original PC game's compiled HAL logic is not available, and exact original route timing for every conditional path is not guaranteed.
+[**Пошаговая инструкция по сборке и установке на PSP →**](docs/INSTALL-PSP.md)
 
-## License
+## Управление
 
-See LICENSE and THIRD_PARTY_NOTICES.md. The original game is not covered by the source code license, and this project is unaffiliated with or endorsed by its rights holders.
+| Кнопка PSP | Действие |
+|---|---|
+| ← / → | Ходьба |
+| ↑ / ↓ | Дверь, переход |
+| L + направление | Красться |
+| ✕ | Взаимодействовать, взять предмет, открыть дверь |
+| □ | Осмотреть / применить выбранный предмет |
+| △ | Открыть или закрыть инвентарь |
+| ○ | Спрятаться / выйти из укрытия |
+| L / R | Выбор предмета или цели (без движения) |
+| START | Пауза и меню |
+
+## Статус версии v67
+
+| Проверка | Результат |
+|---|---|
+| Третий полный прогон PPSSPP | **17 из 17 серий пройдены** |
+| Нативные регрессионные тесты | Пройдены |
+| Чистая сборка PSPSDK | Совпадает с проверенным кодом |
+| Установка на физическую PSP Slim | 2 529 необходимых файлов сверены по SHA-256 |
+
+Тесты включали реальные команды контроллера и фактические завершения серий. Это не гарантия проверенности всех альтернативных комбинаций пакостей, точного совпадения всех маршрутов с ПК-оригиналом или производительности на каждой физической PSP. [Подробный отчёт](docs/QA-v67.md).
+
+## Авторы
+
+**CeZeOs™** — разработка и адаптация порта.
+
+**VPST** — соразработчик · [@ShadowIn_TheNight](https://t.me/ShadowIn_TheNight).
+
+Фан-порт основан на MIT-совместимых исходниках dntrnk; сторонние лицензии и обязательные уведомления сохранены: [LICENSE](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Проект не связан с официальными издателями или разработчиками Neighbours from Hell.
+
+---
+
+<details>
+<summary>English summary</summary>
+
+Unofficial PSP fan-port source checkpoint v67, developed by CeZeOs™ with VPST. All 17 episodes reached actual victorious results in PPSSPP; a physical PSP Slim installation was hash-verified, not a verified physical gameplay run. Source code only. Original game assets, music and executable are not distributed. The validated offline assembly procedure requires a compatible private v60 preparation and the user's own authorized original PC resources. See the [installation guide](docs/INSTALL-PSP.md) and [QA report](docs/QA-v67.md).
+</details>
